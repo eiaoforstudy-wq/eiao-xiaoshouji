@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="data:,">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
 <title>Kelly × Eiao 小手机 Safari版</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="小手机">
-<meta name="theme-color" content="#f5f5f7">
+<meta name="theme-color" content="#f7f7f8">
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; overscroll-behavior: none; }
@@ -903,6 +904,156 @@
     .home-footer { padding-bottom: calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
     .dock .app-icon .tile { width: 42px; height: 42px; }
   }
+
+  /* ---------- iPhone 全屏适配：铺满整块屏幕，不再缩小 ---------- */
+  @media (max-width: 600px) {
+    html, body { height: 100%; }
+    body {
+      padding: 0; display: block;
+      background: linear-gradient(175deg, #fbfbfc 0%, #f1f1f3 48%, #e8e8eb 100%);
+    }
+    .phone {
+      position: fixed; top: 0; right: 0; bottom: 0; left: 0;
+      width: auto; height: auto; min-height: 100vh; min-height: 100svh; min-height: 100dvh;
+      border-radius: 0; padding: 0; box-shadow: none; background: none;
+    }
+    html.kb-open .phone { bottom: auto; height: var(--app-h, 100dvh); min-height: 0; }
+    .phone::before, .phone::after { display: none; }
+    .screen-wrap { border-radius: 0; }
+
+    /* 主屏幕：真实 iPhone 尺寸，一屏填满不滚动 */
+    .home-main {
+      justify-content: space-between;
+      gap: clamp(11px, 1.7dvh, 17px);
+      padding: calc(54px + env(safe-area-inset-top, 0px)) 20px 6px;
+    }
+    .profile-card {
+      min-height: clamp(98px, 13.5dvh, 124px);
+      padding: 14px 20px; gap: 16px; border-radius: 36px;
+    }
+    .profile-avatar {
+      width: clamp(68px, 17vw, 78px); height: clamp(68px, 17vw, 78px);
+      min-height: clamp(68px, 17vw, 78px);
+    }
+    .profile-face { font-size: 20px; }
+    .profile-handle { font-size: 14.5px; }
+    .profile-song { margin-top: 7px; font-size: 14.5px; }
+    .profile-loc { margin-top: 4px; font-size: 13.5px; }
+    .api-status { font-size: 13.5px; }
+    .widget-row { min-height: 116px; max-height: min(30dvh, 282px); gap: 12px; }
+    .clock-widget { padding: 10px 18px; border-radius: 30px; }
+    .clock-widget .w-kao { font-size: 12px; }
+    .clock-widget .time { font-size: clamp(32px, 9vw, 40px); }
+    .clock-widget .date { font-size: 13.5px; margin-top: 3px; }
+    .widget-icons { gap: 10px; margin-top: 7px; }
+    .widget-icons span { width: 32px; height: 32px; }
+    .widget-icons svg { width: 20px; height: 20px; }
+    .withyou-widget { padding: 10px 14px; border-radius: 30px; gap: 7px; }
+    .withyou-widget .wy-star { font-size: 28px; }
+    .withyou-widget .wy-title { font-size: 18.5px; }
+    .withyou-widget .wy-sub { font-size: 12.5px; }
+    .now-playing { min-height: 58px; padding: 9px 15px; }
+    .app-grid { gap: clamp(12px, 2dvh, 20px) 8px; }
+    .app-icon { gap: 5px; }
+    .app-icon .tile {
+      width: clamp(56px, 15.4vw, 62px); height: clamp(56px, 15.4vw, 62px);
+      border-radius: 17px;
+    }
+    .app-icon svg { width: clamp(30px, 8vw, 34px); height: clamp(30px, 8vw, 34px); }
+    .app-icon span { font-size: 12.5px; }
+    .home-footer {
+      padding: 8px 20px calc(40px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    }
+    .search-pill { min-height: 46px; margin-bottom: 12px; font-size: 14px; }
+    .dock { padding: 11px; border-radius: 36px; }
+    .dock .app-icon .tile { width: clamp(54px, 14.6vw, 60px); height: clamp(54px, 14.6vw, 60px); }
+
+    /* 子页面同样全屏、字号放大到舒适尺寸 */
+    .app-head { padding-left: 18px; padding-right: 18px; }
+    .app-head h2 { font-size: 23px; }
+    .page { padding: 8px 18px calc(56px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+    .avatar { width: 52px; height: 52px; font-size: 20px; }
+    .avatar.lg { width: 66px; height: 66px; }
+    .row-card { padding: 15px 16px; margin-bottom: 11px; border-radius: 28px; }
+    .row-main b { font-size: 16.5px; }
+    .row-main small { font-size: 13px; }
+    .chat-head-center .avatar { width: 46px; height: 46px; }
+    .chat-head-info h2 { font-size: 15.5px; }
+    .messages { padding: 12px 18px 16px; }
+    .bubble { max-width: 77%; padding: 9px 14px; font-size: 16.5px; }
+    .composer textarea { font-size: 16.5px; padding: 9px 38px 9px 16px; }
+    .card-pad { padding: 20px 18px; }
+    .card-pad h3 { font-size: 16.5px; }
+    .field label { font-size: 14px; }
+    .field input[type="text"], .field input[type="url"], .field input[type="password"],
+    .field select, .field textarea { padding: 13px 15px; font-size: 16.5px; }
+    .moment p, .diary-entry p { font-size: 15.5px; }
+    .flash { height: 262px; }
+    .flash .word { font-size: 38px; }
+    .flash .meaning { font-size: 32px; }
+    .big-disc { width: 164px; height: 164px; }
+  }
+
+  /* 矮屏（如小尺寸 iPhone）收紧一点，保证一屏装下 */
+  @media (max-width: 600px) and (max-height: 700px) {
+    .home-main { gap: 9px; padding-top: calc(48px + env(safe-area-inset-top, 0px)); }
+    .profile-card { min-height: 92px; padding: 10px 18px; }
+    .profile-avatar { width: 60px; height: 60px; min-height: 60px; }
+    .profile-face { font-size: 18px; }
+    .widget-row { min-height: 100px; }
+    .clock-widget .time { font-size: 30px; }
+    .widget-icons span { width: 30px; height: 30px; }
+    .app-grid { gap: 10px 6px; }
+    .app-icon .tile { width: 50px; height: 50px; border-radius: 15px; }
+    .app-icon svg { width: 27px; height: 27px; }
+    .home-footer { padding-bottom: calc(30px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+    .search-pill { margin-bottom: 9px; }
+    .dock { padding: 9px 10px; }
+    .dock .app-icon .tile { width: 48px; height: 48px; }
+  }
+
+  /* 主屏幕独立模式：像真 App 一样铺满，背景延伸到灵动岛与 Home 条 */
+  @media (display-mode: standalone) and (max-width: 900px) {
+    html, body { height: 100%; }
+    body { padding: 0; display: block; background: linear-gradient(175deg, #fbfbfc 0%, #f1f1f3 48%, #e8e8eb 100%); }
+    .phone {
+      position: fixed; top: 0; right: 0; bottom: 0; left: 0;
+      width: auto; height: auto; min-height: 100vh; min-height: 100svh; min-height: 100dvh;
+      border-radius: 0; padding: 0; box-shadow: none; background: none;
+    }
+    html.kb-open .phone { bottom: auto; height: var(--app-h, 100dvh); min-height: 0; }
+    .phone::before, .phone::after { display: none; }
+    .screen-wrap { border-radius: 0; }
+    .statusbar, .island, .home-bar { display: none; }
+    .home-main { padding-top: calc(16px + env(safe-area-inset-top, 0px)); }
+    .home-footer { padding-bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+    .app-head { padding-top: calc(14px + env(safe-area-inset-top, 0px)); }
+    .chat-head { padding-top: calc(12px + env(safe-area-inset-top, 0px)); min-height: calc(12px + env(safe-area-inset-top, 0px) + 88px); }
+    .chat-head-center { top: calc(6px + env(safe-area-inset-top, 0px)); }
+    .composer { padding-bottom: calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+    .page { padding-bottom: calc(30px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+    .toast { bottom: calc(26px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+  }
+  /* 老版 iOS 用 navigator.standalone 判断时同样全屏（JS 会加 .standalone） */
+  html.standalone, html.standalone body { height: 100%; }
+  html.standalone body { padding: 0; display: block; background: linear-gradient(175deg, #fbfbfc 0%, #f1f1f3 48%, #e8e8eb 100%); }
+  html.standalone .phone {
+    position: fixed; top: 0; right: 0; bottom: 0; left: 0;
+    width: auto; height: auto; min-height: 100vh; min-height: 100svh; min-height: 100dvh;
+    border-radius: 0; padding: 0; box-shadow: none; background: none;
+  }
+  html.standalone.kb-open .phone { bottom: auto; height: var(--app-h, 100dvh); min-height: 0; }
+  html.standalone .phone::before, html.standalone .phone::after { display: none; }
+  html.standalone .screen-wrap { border-radius: 0; }
+  html.standalone .statusbar, html.standalone .island, html.standalone .home-bar { display: none; }
+  html.standalone .home-main { padding-top: calc(16px + env(safe-area-inset-top, 0px)); }
+  html.standalone .home-footer { padding-bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+  html.standalone .app-head { padding-top: calc(14px + env(safe-area-inset-top, 0px)); }
+  html.standalone .chat-head { padding-top: calc(12px + env(safe-area-inset-top, 0px)); min-height: calc(12px + env(safe-area-inset-top, 0px) + 88px); }
+  html.standalone .chat-head-center { top: calc(6px + env(safe-area-inset-top, 0px)); }
+  html.standalone .composer { padding-bottom: calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+  html.standalone .page { padding-bottom: calc(30px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+  html.standalone .toast { bottom: calc(26px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
 </style>
 </head>
 <body>
@@ -1329,7 +1480,7 @@
           <div><span class="ic">🇰🇷</span><span>学韩语：目标是听懂 NCT 朴志晟 Weverse 直播里说的话，一句一句对照学。</span></div>
           <div><span class="ic">🇪🇸</span><span>备考 DELE B2：西语专业，2027 年 5 月考试，每天学一点点，写作口语和词汇一起升级。</span></div>
           <div><span class="ic">🔒</span><span>一直保存：API Key、聊天、朋友圈、日记和头像都存在这台设备的浏览器里，刷新和重开都在。清除 Safari 网站数据会删掉，记得偶尔在「设置」里导出配置备份。</span></div>
-          <div><span class="ic">📱</span><span>加到主屏幕：在 Safari 打开这个页面，点底部分享按钮，选「添加到主屏幕」，以后点图标就能像 App 一样打开。</span></div>
+          <div><span class="ic">📱</span><span>加到主屏幕：在 Safari 打开这个页面，点底部分享按钮，选「添加到主屏幕」，以后点图标就能像 App 一样打开，图标就是小手机里 Eiao 的头像 🐰。换图标需要删掉旧的主屏幕图标后重新添加，新图标才会生效哦。</span></div>
         </div>
         <button class="primary-btn" id="aboutChatBtn" type="button">去和 Kelly 聊天</button>
       </div></div>
@@ -2325,8 +2476,32 @@
   composerInput.addEventListener("focus", function () {
     setTimeout(scrollMessages, 320);
   });
+  /* 主屏幕独立模式铺满整屏；键盘弹出时按可视高度收起，输入框不被挡住 */
+  var isStandaloneApp = window.navigator.standalone === true ||
+    (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+  function fitAppHeight() {
+    var root = document.documentElement;
+    root.classList.toggle("standalone", isStandaloneApp && window.innerWidth <= 900);
+    var vv = window.visualViewport;
+    if (!vv || (window.innerWidth > 600 && !isStandaloneApp)) {
+      root.classList.remove("kb-open");
+      root.style.removeProperty("--app-h");
+      return;
+    }
+    if (window.innerHeight - vv.height > 90) {
+      root.style.setProperty("--app-h", Math.round(vv.height) + "px");
+      root.classList.add("kb-open");
+    } else {
+      root.classList.remove("kb-open");
+      root.style.removeProperty("--app-h");
+    }
+  }
+  fitAppHeight();
+  window.addEventListener("resize", fitAppHeight);
+  window.addEventListener("orientationchange", function () { setTimeout(fitAppHeight, 60); });
   if (window.visualViewport) {
     window.visualViewport.addEventListener("resize", function () {
+      fitAppHeight();
       if ($("screen-chat").classList.contains("active")) scrollMessages();
     });
   }
