@@ -696,6 +696,27 @@
     box-shadow: inset 0 1px 0 #fff, 0 4px 10px rgba(70,70,85,.1);
   }
   .model-chip.picked { background: #1c1c1e; color: #fff; }
+  .field .field-label { display: block; font-size: 13px; font-weight: 600; color: #3a3a3c; margin-bottom: 6px; }
+  .provider-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .provider-chip {
+    position: relative; min-height: 54px; padding: 8px 26px 8px 12px; border-radius: 18px; text-align: left;
+    display: flex; flex-direction: column; justify-content: center; gap: 1px; color: #1c1c1e;
+    background: linear-gradient(135deg, rgba(255,255,255,.95), rgba(240,240,243,.66));
+    border: 1px solid rgba(60,60,67,.1);
+    box-shadow: inset 0 1px 0 #fff, 0 4px 12px rgba(70,70,85,.1);
+  }
+  .provider-chip b { font-size: 14px; font-weight: 700; line-height: 1.3; }
+  .provider-chip small { font-size: 11px; color: #8e8e93; line-height: 1.35; word-break: break-all; }
+  .provider-chip.custom-chip { border-style: dashed; border-color: rgba(60,60,67,.3); }
+  .provider-chip.picked {
+    background: linear-gradient(180deg, #3a3a3c, #1c1c1e); color: #fff; border-color: transparent; border-style: solid;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 10px 22px rgba(28,28,30,.28);
+  }
+  .provider-chip.picked small { color: rgba(255,255,255,.65); }
+  .provider-chip.picked::after {
+    content: "✓"; position: absolute; top: 7px; right: 10px;
+    font-size: 13px; font-weight: 800; color: #7cc4ff;
+  }
   .config-text { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px !important; line-height: 1.5; }
   .saved-line { font-size: 12.5px; color: #248a3d; font-weight: 600; margin-top: 10px; display: none; }
   .saved-line.show { display: block; }
@@ -1381,15 +1402,9 @@
         <div class="glass card-pad">
           <h3>接口</h3>
           <div class="field">
-            <label for="providerSelect">接口商</label>
-            <select id="providerSelect">
-              <option value="custom">自定义（自己填地址）</option>
-              <option value="openai">OpenAI</option>
-              <option value="deepseek">DeepSeek</option>
-              <option value="moonshot">Moonshot（Kimi）</option>
-              <option value="siliconflow">硅基流动 SiliconFlow</option>
-            </select>
-            <p class="hint">选一家会自动填好接口地址；用中转接口就选「自定义」，把中转给你的地址粘进来。</p>
+            <span class="field-label" id="providerLabel">接口商 · 点一家就填好地址</span>
+            <div class="provider-grid" id="providerGrid" role="group" aria-labelledby="providerLabel"></div>
+            <p class="hint" id="providerHint">点一家接口商，地址会自动填好，你只要粘 Key 和选模型；用中转站就点「自定义中转站」。</p>
           </div>
           <div class="field">
             <label for="baseUrlInput">Base URL（接口地址）</label>
@@ -1632,7 +1647,7 @@
   function cleanSettings(obj, fallback) {
     var out = Object.assign({}, fallback);
     if (!obj || typeof obj !== "object") return out;
-    ["baseUrl", "apiKey", "model", "username"].forEach(function (k) {
+    ["baseUrl", "apiKey", "model", "username", "provider"].forEach(function (k) {
       if (typeof obj[k] === "string") out[k] = obj[k];
     });
     if (isFinite(Number(obj.temperature))) out.temperature = Number(obj.temperature);
@@ -1643,7 +1658,7 @@
 
   var savedData = loadSaved();
   var settings = cleanSettings(savedData && savedData.settings, {
-    baseUrl: "", apiKey: "", model: "",
+    baseUrl: "", apiKey: "", model: "", provider: "",
     temperature: 0.8, username: "Eiao", stream: true
   });
   var contacts = cleanContacts(savedData && savedData.contacts) ||
@@ -1867,7 +1882,7 @@
     url = url.replace(/\/+$/, "");
     url = url.replace(/\/chat\/completions$/i, "");
     url = url.replace(/\/+$/, "");
-    if (!/\/v\d+[a-z]*$/i.test(url)) url += "/v1";
+    if (!/\/v\d+[a-z]*$/i.test(url) && !/\/openai$/i.test(url)) url += "/v1";
     return url;
   }
 
@@ -2596,13 +2611,33 @@
   });
 
   /* ---------- settings ---------- */
-  var PROVIDERS = {
-    openai: "https://api.openai.com/v1",
-    deepseek: "https://api.deepseek.com/v1",
-    moonshot: "https://api.moonshot.cn/v1",
-    siliconflow: "https://api.siliconflow.cn/v1"
-  };
+  var PROVIDER_LIST = [
+    { id: "openai", name: "OpenAI", sub: "api.openai.com", url: "https://api.openai.com/v1",
+      hint: "OpenAI：去 platform.openai.com 登录，在 API keys 里创建 Key，粘到下面就好。" },
+    { id: "deepseek", name: "DeepSeek", sub: "api.deepseek.com", url: "https://api.deepseek.com/v1",
+      hint: "DeepSeek：去 platform.deepseek.com 登录创建 Key，粘到下面就好。" },
+    { id: "moonshot", name: "Moonshot（Kimi）", sub: "api.moonshot.cn", url: "https://api.moonshot.cn/v1",
+      hint: "Moonshot（Kimi）：去 platform.moonshot.cn 登录创建 Key，粘到下面就好。" },
+    { id: "siliconflow", name: "硅基流动 SiliconFlow", sub: "api.siliconflow.cn", url: "https://api.siliconflow.cn/v1",
+      hint: "硅基流动：去 cloud.siliconflow.cn 登录，在「API 密钥」里创建 Key。" },
+    { id: "openrouter", name: "OpenRouter", sub: "openrouter.ai", url: "https://openrouter.ai/api/v1",
+      hint: "OpenRouter：去 openrouter.ai 登录，在 Keys 里创建 Key，一个 Key 能用很多模型。" },
+    { id: "dashscope", name: "通义千问 DashScope", sub: "阿里云百炼", url: "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      hint: "通义千问：去阿里云百炼控制台开通后，在 API-KEY 管理里创建 Key。" },
+    { id: "zhipu", name: "智谱 GLM", sub: "open.bigmodel.cn", url: "https://open.bigmodel.cn/api/paas/v4",
+      hint: "智谱 GLM：去 open.bigmodel.cn 登录，在 API Keys 里创建 Key。" },
+    { id: "ark", name: "火山方舟 / 豆包", sub: "火山引擎 · 豆包", url: "https://ark.cn-beijing.volces.com/api/v3",
+      hint: "火山方舟 / 豆包：去火山引擎方舟控制台创建 API Key，模型名填推理接入点 ID 或模型名。" },
+    { id: "gemini", name: "Gemini", sub: "Google AI Studio", url: "https://generativelanguage.googleapis.com/v1beta/openai",
+      hint: "Gemini：去 Google AI Studio（aistudio.google.com）创建 API Key，粘到下面就好。" },
+    { id: "custom", name: "自定义中转站", sub: "自己填中转地址", url: "",
+      hint: "自定义中转站：把中转站给你的接口地址粘到下面 Base URL 里，一般填到 /v1 为止。" }
+  ];
+  var PROVIDERS = {};
+  PROVIDER_LIST.forEach(function (p) { if (p.url) PROVIDERS[p.id] = p.url; });
+  /* 地址非空时以地址为准：对上预设就是那家，对不上才是自定义；地址为空返回 null */
   function providerForUrl(url) {
+    if (!String(url || "").trim()) return null;
     var norm = normalizeBase(url);
     var found = "custom";
     Object.keys(PROVIDERS).forEach(function (k) {
@@ -2610,6 +2645,66 @@
     });
     return found;
   }
+  /* 恢复上次选择：先按已存地址反推，地址为空时用已存的接口商，都没有就不预选 */
+  function resolveProvider() {
+    var fromUrl = providerForUrl(settings.baseUrl);
+    if (fromUrl) return fromUrl;
+    var saved = settings.provider;
+    for (var i = 0; i < PROVIDER_LIST.length; i++) {
+      if (PROVIDER_LIST[i].id === saved) return saved;
+    }
+    return "";
+  }
+  var currentProvider = resolveProvider();
+  function renderProviderChips() {
+    var grid = $("providerGrid");
+    if (!grid) return;
+    grid.querySelectorAll(".provider-chip").forEach(function (chip) {
+      var on = chip.getAttribute("data-provider") === currentProvider;
+      chip.classList.toggle("picked", on);
+      chip.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var picked = null;
+    PROVIDER_LIST.forEach(function (p) { if (p.id === currentProvider) picked = p; });
+    $("providerHint").textContent = picked ? picked.hint :
+      "点一家接口商，地址会自动填好，你只要粘 Key 和选模型；用中转站就点「自定义中转站」。";
+  }
+  function selectProvider(id) {
+    currentProvider = id;
+    if (id !== "custom") {
+      $("baseUrlInput").value = PROVIDERS[id];
+      renderProviderChips();
+      autoSaveSettings();
+      var name = id;
+      PROVIDER_LIST.forEach(function (p) { if (p.id === id) name = p.name; });
+      settingsStatus("info", name + " 的接口地址填好啦，再粘上你的 Key，拉取或填写模型名就好。");
+    } else {
+      var existing = providerForUrl($("baseUrlInput").value);
+      if (existing && existing !== "custom") $("baseUrlInput").value = "";
+      renderProviderChips();
+      autoSaveSettings();
+      settingsStatus("info", "好，自定义中转站：把中转给你的地址粘到下面 Base URL 里。");
+      $("baseUrlInput").focus();
+    }
+  }
+  (function buildProviderChips() {
+    var grid = $("providerGrid");
+    PROVIDER_LIST.forEach(function (p) {
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "provider-chip" + (p.id === "custom" ? " custom-chip" : "");
+      chip.setAttribute("data-provider", p.id);
+      chip.setAttribute("aria-pressed", "false");
+      var b = document.createElement("b");
+      b.textContent = p.name;
+      var s = document.createElement("small");
+      s.textContent = p.sub;
+      chip.appendChild(b);
+      chip.appendChild(s);
+      chip.addEventListener("click", function () { selectProvider(p.id); });
+      grid.appendChild(chip);
+    });
+  })();
   function fillSettingsForm() {
     $("baseUrlInput").value = settings.baseUrl || "";
     $("apiKeyInput").value = settings.apiKey || "";
@@ -2618,13 +2713,17 @@
     $("tempVal").textContent = Number(settings.temperature).toFixed(1);
     $("usernameInput").value = settings.username || "Eiao";
     $("streamToggle").checked = !!settings.stream;
-    $("providerSelect").value = providerForUrl(settings.baseUrl);
+    currentProvider = resolveProvider();
+    renderProviderChips();
   }
   function readSettingsForm(normalize) {
+    var fromUrl = providerForUrl($("baseUrlInput").value);
+    if (fromUrl) currentProvider = fromUrl;
     return {
       baseUrl: normalize ? normalizeBase($("baseUrlInput").value) : $("baseUrlInput").value.trim(),
       apiKey: $("apiKeyInput").value.trim(),
       model: $("modelInput").value.trim(),
+      provider: currentProvider,
       temperature: Number($("tempRange").value),
       username: $("usernameInput").value.trim() || "Eiao",
       stream: $("streamToggle").checked
@@ -2643,21 +2742,14 @@
   }
   ["baseUrlInput", "apiKeyInput", "modelInput", "usernameInput"].forEach(function (id) {
     $(id).addEventListener("input", function () {
-      if (id === "baseUrlInput") $("providerSelect").value = providerForUrl(this.value);
+      if (id === "baseUrlInput") {
+        var fromUrl = providerForUrl(this.value);
+        if (fromUrl) { currentProvider = fromUrl; renderProviderChips(); }
+      }
       autoSaveSettings();
     });
   });
   $("streamToggle").addEventListener("change", autoSaveSettings);
-  $("providerSelect").addEventListener("change", function () {
-    var url = PROVIDERS[this.value];
-    if (url) {
-      $("baseUrlInput").value = url;
-      autoSaveSettings();
-      settingsStatus("info", "接口地址填好啦，再粘上你的 Key，拉取或填写模型名就好。");
-    } else {
-      $("baseUrlInput").focus();
-    }
-  });
   $("toggleKeyBtn").addEventListener("click", function () {
     var input = $("apiKeyInput");
     var show = input.type === "password";
@@ -2671,7 +2763,8 @@
   $("baseUrlInput").addEventListener("blur", function () {
     if (this.value.trim()) {
       this.value = normalizeBase(this.value);
-      $("providerSelect").value = providerForUrl(this.value);
+      currentProvider = providerForUrl(this.value) || currentProvider;
+      renderProviderChips();
       autoSaveSettings();
     }
   });
@@ -2679,7 +2772,7 @@
   $("saveSettingsBtn").addEventListener("click", function () {
     settings = readSettingsForm(true);
     if (settings.baseUrl) $("baseUrlInput").value = settings.baseUrl;
-    $("providerSelect").value = providerForUrl(settings.baseUrl);
+    renderProviderChips();
     persist();
     if (apiReady()) {
       settingsStatus("ok", "保存好啦 ✅ 已经存在这台设备里，刷新和重开都在。去「聊天」找 Kelly 说句话试试吧。");
@@ -2696,6 +2789,7 @@
   $("fetchModelsBtn").addEventListener("click", function () {
     settings = readSettingsForm(true);
     if (settings.baseUrl) $("baseUrlInput").value = settings.baseUrl;
+    renderProviderChips();
     persist();
     if (!settings.baseUrl || !settings.apiKey) {
       settingsStatus("bad", "先填好接口地址和 API Key，才能拉取模型列表哦。");
@@ -2758,6 +2852,7 @@
   $("testConnBtn").addEventListener("click", function () {
     settings = readSettingsForm(true);
     if (settings.baseUrl) $("baseUrlInput").value = settings.baseUrl;
+    renderProviderChips();
     persist();
     if (!apiReady()) {
       settingsStatus("bad", "还差 " +
