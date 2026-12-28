@@ -531,7 +531,7 @@
   .field { margin-bottom: 14px; }
   .field label { display: block; font-size: 13px; font-weight: 600; color: #3a3a3c; margin-bottom: 6px; }
   .field .hint { font-size: 12px; color: #8e8e93; margin-top: 5px; line-height: 1.5; }
-  .field input[type="text"], .field input[type="password"], .field input[type="url"],
+  .field input[type="text"], .field input[type="url"], .field input[type="password"],
   .field select, .field textarea {
     width: 100%; border: 1px solid rgba(60,60,67,.1); outline: none;
     background: rgba(255,255,255,.78);
@@ -575,13 +575,6 @@
     font-size: 13px; line-height: 1.65; color: #48484a;
   }
   .safe-note b { color: #1c1c1e; }
-  .model-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; max-height: 168px; overflow-y: auto; }
-  .model-chip {
-    min-height: 36px; padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
-    background: rgba(255,255,255,.9); color: #3a3a3c; border: 1px solid rgba(60,60,67,.12); word-break: break-all;
-    box-shadow: inset 0 1px 0 #fff;
-  }
-  .model-chip.picked { background: #0a84ff; color: #fff; border-color: transparent; }
   .status-line { font-size: 13px; line-height: 1.6; margin-top: 10px; display: none; padding: 11px 14px; border-radius: 16px; }
   .status-line.show { display: block; }
   .status-line.ok { background: rgba(48,209,88,.14); color: #1d6b38; }
@@ -654,12 +647,6 @@
   }
   .song-row.current { outline: 2px solid rgba(10,132,255,.65); outline-offset: -2px; }
   .song-row .note { width: 42px; height: 42px; border-radius: 13px; flex: none; display:flex; align-items:center; justify-content:center; color:#fff; font-size:18px; box-shadow: inset 0 1px 0 rgba(255,255,255,.4); }
-  .config-text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 16px !important; line-height: 1.45; word-break: break-all; }
-  .warn-note {
-    padding: 13px 15px; border-radius: 18px; margin-bottom: 12px;
-    background: rgba(255,255,255,.72); border: 1px solid rgba(60,60,67,.1);
-    font-size: 12.5px; line-height: 1.65; color: #48484a;
-  }
   .tiny-note { font-size: 12px; color: #aeaeb2; text-align: center; line-height: 1.6; padding: 4px 10px 0; }
 
   /* ---------- study ---------- */
@@ -693,8 +680,24 @@
   .study-nav { display: flex; gap: 10px; align-items: center; }
   .study-nav .ghost-btn { flex: 1; }
   .study-count { font-weight: 700; color: #636366; font-variant-numeric: tabular-nums; min-width: 52px; text-align: center; }
-  .speak-row { display: flex; gap: 10px; margin-bottom: 14px; }
+  .speak-row { margin-top: 10px; }
   .speak-row button { flex: 1; }
+  .model-list {
+    display: none; flex-wrap: wrap; gap: 7px; margin-top: 10px;
+    max-height: 168px; overflow-y: auto; overscroll-behavior: contain; padding: 2px;
+  }
+  .model-list.show { display: flex; }
+  .model-chip {
+    min-height: 44px; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    color: #3a3a3c; word-break: break-all; text-align: left;
+    background: linear-gradient(135deg, rgba(255,255,255,.95), rgba(240,240,243,.7));
+    border: 1px solid rgba(60,60,67,.1);
+    box-shadow: inset 0 1px 0 #fff, 0 4px 10px rgba(70,70,85,.1);
+  }
+  .model-chip.picked { background: #1c1c1e; color: #fff; }
+  .config-text { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px !important; line-height: 1.5; }
+  .saved-line { font-size: 12.5px; color: #248a3d; font-weight: 600; margin-top: 10px; display: none; }
+  .saved-line.show { display: block; }
 
   /* ---------- diary / about ---------- */
   .diary-entry { padding: 15px 16px; margin-bottom: 11px; }
@@ -734,7 +737,7 @@
     background: linear-gradient(180deg, #1493ff, #0a84ff);
     box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 6px 16px rgba(10,132,255,.38);
   }
-  .like-btn, .del-btn, .model-chip, .kaomoji-tray button { min-height: 44px; }
+  .like-btn, .del-btn, .kaomoji-tray button { min-height: 44px; }
   .color-dot { width: 44px; height: 44px; min-height: 44px; }
   .seg button { min-height: 44px; }
   .bubble .err-btn { min-height: 44px; }
@@ -1110,16 +1113,16 @@
             </span>
           </button>
         </div>
-        <div class="speak-row">
-          <button class="primary-btn" id="speakBtn" type="button" style="flex:1">🔊 听读音</button>
-          <button class="ghost-btn" id="speakSlowBtn" type="button" style="flex:1;width:auto">🐢 慢速跟读</button>
-        </div>
         <div class="study-nav">
           <button class="ghost-btn" id="prevCardBtn" type="button">‹ 上一张</button>
           <span class="study-count" id="studyCount">1 / 8</span>
           <button class="ghost-btn" id="nextCardBtn" type="button">下一张 ›</button>
         </div>
-        <p class="tiny-note" style="margin-top:14px">韩语词来自志晟直播里说过的话，西语词是 DELE B2 表达卡。先听读音再翻面，耳朵记得更牢 🩵</p>
+        <div class="study-nav speak-row">
+          <button class="ghost-btn" id="speakWordBtn" type="button">🔊 朗读单词</button>
+          <button class="ghost-btn" id="speakMeaningBtn" type="button">🔊 朗读中文</button>
+        </div>
+        <p class="tiny-note" style="margin-top:14px">韩语词来自志晟直播里说过的话，西语词是 DELE B2 表达卡。先自己读一遍再翻面，记得更牢 🩵</p>
       </div></div>
     </section>
 
@@ -1135,8 +1138,8 @@
           <div class="field" style="margin-bottom:10px">
             <textarea id="diaryInput" rows="4" placeholder="写下今天的事：听了什么歌、学了什么词、心情怎么样…"></textarea>
           </div>
-          <button class="primary-btn" id="saveDiaryBtn" type="button">保存到小手机（本次打开）</button>
-          <p class="hint" style="font-size:12px;color:#8e8e93;line-height:1.6;margin:10px 2px 0">日记只在这次打开期间保留，刷新页面会重置。想留着的话，去「设置」生成一段配置文本复制下来，下次粘贴回去就能恢复。</p>
+          <button class="primary-btn" id="saveDiaryBtn" type="button">保存到小手机</button>
+          <p class="hint" style="font-size:12px;color:#8e8e93;line-height:1.6;margin:10px 2px 0">日记会保存在这台设备里，刷新、关掉重开都还在 📔</p>
         </div>
         <div id="diaryList"></div>
       </div></div>
@@ -1200,10 +1203,10 @@
       </div>
       <div class="scroll"><div class="page">
         <div class="safe-note">
-          🔒 <b>小提示：</b>API Key、聊天记录、联系人、朋友圈和日记都只在这次打开期间保留，
-          Key 只会用在你自己填写的接口地址上。<br>
-          ⚠️ <b>刷新或关掉页面后会重置。</b>想留着的话，用下面「生成配置文本」
-          复制一段文本自己收好，下次打开粘贴回去就能恢复。
+          🔒 <b>会一直保存啦：</b>API 设置、聊天记录、联系人、朋友圈、日记和头像都保存在<b>这台设备的浏览器</b>里，
+          刷新、关掉重开、从主屏幕打开都还在，不用重新填。<br>
+          ⚠️ 如果清除了 Safari 的网站数据，这些会一起被删掉，所以建议偶尔在下面「导出配置」备份一份到备忘录。<br>
+          Key 只会发送给你自己填写的那个接口，不会发到别的地方。
         </div>
 
         <div class="glass card-pad">
@@ -1227,28 +1230,42 @@
         <div class="glass card-pad">
           <h3>接口</h3>
           <div class="field">
+            <label for="providerSelect">接口商</label>
+            <select id="providerSelect">
+              <option value="custom">自定义（自己填地址）</option>
+              <option value="openai">OpenAI</option>
+              <option value="deepseek">DeepSeek</option>
+              <option value="moonshot">Moonshot（Kimi）</option>
+              <option value="siliconflow">硅基流动 SiliconFlow</option>
+            </select>
+            <p class="hint">选一家会自动填好接口地址；用中转接口就选「自定义」，把中转给你的地址粘进来。</p>
+          </div>
+          <div class="field">
             <label for="baseUrlInput">Base URL（接口地址）</label>
             <input type="url" id="baseUrlInput" placeholder="粘贴你自己的接口地址（填到 /v1 为止）" autocomplete="off" spellcheck="false">
-            <p class="hint">接口地址、Key 和模型名都由你自己填写。填到 /v1 为止就好。误填了 /chat/completions 或 /models 会自动去掉，没写 /v1 也会自动补上。</p>
+            <p class="hint">填到 /v1 为止就好。误填了 /chat/completions 会自动去掉，没写 /v1 也会自动补上。边填边自动保存。</p>
           </div>
           <div class="field">
             <label for="apiKeyInput">API Key</label>
             <div class="input-row">
               <input type="password" id="apiKeyInput" placeholder="粘贴你的 Key" autocomplete="off" spellcheck="false">
-              <button class="mini-btn" id="toggleKeyBtn" type="button">显示</button>
+              <button class="mini-btn" id="toggleKeyBtn" type="button" aria-label="显示或隐藏 API Key">显示</button>
             </div>
           </div>
           <div class="field">
             <label for="modelInput">模型名</label>
             <div class="input-row">
-              <input type="text" id="modelInput" placeholder="填写模型名" autocomplete="off" spellcheck="false">
-              <button class="mini-btn" id="fetchModelsBtn" type="button">拉取模型列表</button>
+              <input type="text" id="modelInput" placeholder="填写模型名，或点右边拉取" autocomplete="off" spellcheck="false">
+              <button class="mini-btn" id="fetchModelsBtn" type="button">拉取模型</button>
             </div>
-            <div class="model-list" id="modelList"></div>
-            <p class="hint">点「拉取模型列表」会请求接口的 /models，拉到后点一个模型名就自动填好。</p>
+            <p class="hint">填好地址和 Key 后点「拉取模型」，从列表里点一个就能填进来；也可以手动填写。</p>
+            <div class="model-list" id="modelList" aria-label="模型列表"></div>
           </div>
-          <button class="ghost-btn" id="testBtn" type="button">测试连接</button>
+          <div class="btn-stack" style="margin-top:4px">
+            <button class="ghost-btn" id="testConnBtn" type="button">测试连接</button>
+          </div>
           <div class="status-line" id="settingsStatus" role="status"></div>
+          <div class="saved-line" id="savedLine">✓ 已自动保存在这台设备里</div>
         </div>
 
         <div class="glass card-pad">
@@ -1270,31 +1287,24 @@
           </div>
         </div>
 
-        <button class="primary-btn" id="saveSettingsBtn" type="button">保存设置（本次打开有效）</button>
+        <button class="primary-btn" id="saveSettingsBtn" type="button">保存设置</button>
 
         <div class="glass card-pad" style="margin-top:14px">
-          <h3>📋 配置文本</h3>
-          <div class="warn-note">
-            刷新或关掉页面后，设置、聊天、朋友圈、日记都会重置。
-            离开前点「生成配置文本」，把文本<b>复制下来自己收好</b>；
-            下次打开小手机，把文本粘贴到下面的框里，点「用文本恢复」就能一键恢复。<br>
-            ⚠️ 这段文本里<b>包含你的 API Key</b>，只留在自己手里，不要发给任何人。
+          <h3>配置备份（导出 / 恢复）</h3>
+          <p class="hint" style="font-size:12.5px;color:#8e8e93;line-height:1.6;margin:0 0 12px">
+            把 API 设置、联系人、聊天记录、朋友圈、日记和头像打包成一段文本。
+            复制存到备忘录，换手机或清了浏览器数据时，粘回来点「恢复配置」就能全部回来。
+            ⚠️ 里面包含你的 API Key，不要发给别人哦。</p>
+          <div class="field" style="margin-bottom:12px">
+            <textarea class="config-text" id="configText" rows="6" placeholder="点「生成配置文本」会出现在这里；恢复时把以前存的文本粘贴到这里" spellcheck="false" aria-label="配置文本"></textarea>
           </div>
           <div class="btn-stack" style="margin-top:0">
-            <button class="primary-btn" id="makeTextBtn" type="button">生成配置文本</button>
+            <button class="ghost-btn" id="exportConfigBtn" type="button">生成配置文本</button>
+            <button class="ghost-btn" id="copyConfigBtn" type="button">复制配置（存到备忘录）</button>
+            <button class="ghost-btn" id="importConfigBtn" type="button">恢复配置</button>
           </div>
-          <div class="field" style="margin-top:12px">
-            <label for="textOut">配置文本（复制下来自己收好）</label>
-            <textarea class="config-text" id="textOut" rows="5" readonly placeholder="点上面的「生成配置文本」，这里会出现一长串文本，全选复制下来就好。"></textarea>
-          </div>
-          <button class="ghost-btn" id="copyTextBtn" type="button">复制这段文本</button>
-          <div class="field" style="margin-top:16px">
-            <label for="textIn">恢复文本（粘贴之前复制的配置文本）</label>
-            <textarea class="config-text" id="textIn" rows="5" placeholder="把之前复制的配置文本整段粘贴到这里，再点下面的「用文本恢复」。"></textarea>
-          </div>
-          <button class="ghost-btn" id="useTextBtn" type="button">用文本恢复</button>
-          <div class="status-line" id="textStatus" role="status"></div>
         </div>
+
         <p class="tiny-note" style="margin-top:12px">如果聊天报错说连不上，多半是地址 / Key / 模型名不对，或者接口不允许浏览器直连（CORS），换一个支持跨域的接口试试。</p>
       </div></div>
     </section>
@@ -1314,11 +1324,11 @@
           这台小手机可以自己接 API 聊天，接口和模型都由 Eiao 自己选。</p>
         </div>
         <div class="glass about-list">
-          <div><span class="ic">💬</span><span>聊天小技巧：长按（或点按）任意气泡，可以编辑、复制、删除自己和对方的文本；对方回复不满意就点「重说」让它重新生成，你自己的消息编辑后还能「保存并重新发送」。</span></div>
+          <div><span class="ic">💬</span><span>聊天小技巧：长按（或点按）任意气泡，可以编辑、删除自己和对方的文本；对方回复不满意就点「重说」让它重新生成，你自己的消息编辑后还能「保存并重新发送」。</span></div>
           <div><span class="ic">🎧</span><span>一起听歌：QQ 音乐「我的喜欢」，风格不固定，什么都喜欢。</span></div>
           <div><span class="ic">🇰🇷</span><span>学韩语：目标是听懂 NCT 朴志晟 Weverse 直播里说的话，一句一句对照学。</span></div>
           <div><span class="ic">🇪🇸</span><span>备考 DELE B2：西语专业，2027 年 5 月考试，每天学一点点，写作口语和词汇一起升级。</span></div>
-          <div><span class="ic">🔒</span><span>只在这次打开期间保留：API Key、聊天、朋友圈、日记刷新后会重置。记得去「设置」生成配置文本复制下来自己收好，下次粘贴恢复。文本里含 API Key，只留在自己手里、不要发给别人。</span></div>
+          <div><span class="ic">🔒</span><span>一直保存：API Key、聊天、朋友圈、日记和头像都存在这台设备的浏览器里，刷新和重开都在。清除 Safari 网站数据会删掉，记得偶尔在「设置」里导出配置备份。</span></div>
           <div><span class="ic">📱</span><span>加到主屏幕：在 Safari 打开这个页面，点底部分享按钮，选「添加到主屏幕」，以后点图标就能像 App 一样打开。</span></div>
         </div>
         <button class="primary-btn" id="aboutChatBtn" type="button">去和 Kelly 聊天</button>
@@ -1405,38 +1415,131 @@
     }
   ];
 
-  var settings = {
-    baseUrl: "",
-    apiKey: "",
-    model: "",
-    temperature: 0.8,
-    username: "Eiao",
-    stream: true
-  };
-  var contacts = null;
-  if (!Array.isArray(contacts) || !contacts.length) {
-    contacts = JSON.parse(JSON.stringify(DEFAULT_CONTACTS));
-
+  /* ---------- persistent storage (this device's browser) ---------- */
+  var STORAGE_KEY = "kelly-eiao-xiaoshouji-v1";
+  var storageWarned = false;
+  function loadSaved() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      var data = JSON.parse(raw);
+      return (data && typeof data === "object") ? data : null;
+    } catch (e) { return null; }
   }
-  var chats = {};
-  if (!chats.kelly) {
-    chats.kelly = [{ role: "assistant", time: Date.now(), content: "Eiao！我是 Kelly 🐱🩵 这是 Safari 版小手机，可以加到主屏幕啦。先去「设置」填上你自己的接口地址、Key 和模型名就能聊天；如果之前复制过配置文本，直接在设置里粘贴恢复。提醒一下：刷新会重置，离开前记得在设置里生成配置文本复制下来哦。" }];
-
+  function cleanAvatar(v) {
+    return (typeof v === "string" && v.indexOf("data:image/") === 0) ? v : "";
   }
-  var moments = null;
-  if (!Array.isArray(moments)) {
+  function cleanContacts(list) {
+    if (!Array.isArray(list)) return null;
+    var out = list.filter(function (c) { return c && typeof c === "object" && c.id && c.name; })
+      .map(function (c) {
+        return {
+          id: String(c.id), name: String(c.name),
+          letter: typeof c.letter === "string" ? c.letter : "",
+          color: typeof c.color === "string" ? c.color : "linear-gradient(150deg,#57b8e6,#0a84ff)",
+          sub: typeof c.sub === "string" ? c.sub : "",
+          persona: typeof c.persona === "string" ? c.persona : "",
+          avatar: cleanAvatar(c.avatar)
+        };
+      });
+    return out.length ? out : null;
+  }
+  function cleanChats(obj) {
+    if (!obj || typeof obj !== "object" || Array.isArray(obj)) return null;
+    var out = {};
+    Object.keys(obj).forEach(function (k) {
+      if (!Array.isArray(obj[k])) return;
+      out[k] = obj[k].filter(function (m) {
+        return m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string";
+      }).map(function (m) {
+        var msg = { role: m.role, content: m.content, time: Number(m.time) || Date.now() };
+        if (m.edited) msg.edited = true;
+        if (m.error) msg.error = true;
+        return msg;
+      });
+    });
+    return out;
+  }
+  function cleanMoments(list) {
+    if (!Array.isArray(list)) return null;
+    return list.filter(function (m) { return m && typeof m.text === "string"; }).map(function (m) {
+      return {
+        id: String(m.id || uid()), author: String(m.author || "Eiao"),
+        letter: typeof m.letter === "string" ? m.letter : "E",
+        color: typeof m.color === "string" ? m.color : "linear-gradient(150deg,#d1d1d6,#8e8e93)",
+        text: m.text, time: Number(m.time) || Date.now(),
+        likes: Math.max(0, Number(m.likes) || 0), liked: !!m.liked
+      };
+    });
+  }
+  function cleanDiary(list) {
+    if (!Array.isArray(list)) return null;
+    return list.filter(function (d) { return d && typeof d.text === "string"; }).map(function (d) {
+      return { id: String(d.id || uid()), text: d.text, time: Number(d.time) || Date.now() };
+    });
+  }
+  function cleanSettings(obj, fallback) {
+    var out = Object.assign({}, fallback);
+    if (!obj || typeof obj !== "object") return out;
+    ["baseUrl", "apiKey", "model", "username"].forEach(function (k) {
+      if (typeof obj[k] === "string") out[k] = obj[k];
+    });
+    if (isFinite(Number(obj.temperature))) out.temperature = Number(obj.temperature);
+    if (typeof obj.stream === "boolean") out.stream = obj.stream;
+    if (!out.username) out.username = "Eiao";
+    return out;
+  }
+
+  var savedData = loadSaved();
+  var settings = cleanSettings(savedData && savedData.settings, {
+    baseUrl: "", apiKey: "", model: "",
+    temperature: 0.8, username: "Eiao", stream: true
+  });
+  var contacts = cleanContacts(savedData && savedData.contacts) ||
+    JSON.parse(JSON.stringify(DEFAULT_CONTACTS));
+  var chats = cleanChats(savedData && savedData.chats) || {};
+  if (!Object.prototype.hasOwnProperty.call(chats, "kelly") && !savedData) {
+    chats.kelly = [{ role: "assistant", time: Date.now(), content: "Eiao！我是 Kelly 🐱🩵 先去「设置」填上你自己的接口地址、Key 和模型名就能聊天啦。填一次就会一直保存在这台设备里，刷新、关掉重开、从主屏幕打开都还在，不用反复填。" }];
+  }
+  var moments = cleanMoments(savedData && savedData.moments);
+  if (!moments) {
     moments = [
       { id: uid(), author: "Kelly", letter: "K", color: DEFAULT_CONTACTS[0].color,
         text: "小手机开机啦 📱🩵 以后陪 Eiao 一起听歌、学韩语、备考 DELE B2，都在这里！", time: Date.now() - 3600e3, likes: 1, liked: false },
       { id: uid(), author: "Eiao", letter: "E", color: "linear-gradient(150deg,#d1d1d6,#8e8e93)",
         text: "我的喜欢歌单第一首《雪化作泪滴》，夜里听好有氛围 🎧", time: Date.now() - 7200e3, likes: 1, liked: false }
     ];
-
   }
-  var diary = [];
-  if (!Array.isArray(diary)) diary = [];
-  var userAvatar = "";
-  if (typeof userAvatar !== "string") userAvatar = "";
+  var diary = cleanDiary(savedData && savedData.diary) || [];
+  var userAvatar = cleanAvatar(savedData && savedData.userAvatar);
+
+  function persist() {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        version: 1, savedAt: Date.now(),
+        settings: settings, contacts: contacts, chats: chats,
+        moments: moments, diary: diary, userAvatar: userAvatar
+      }));
+      var line = document.getElementById("savedLine");
+      if (line) line.classList.add("show");
+      return true;
+    } catch (e) {
+      if (!storageWarned) {
+        storageWarned = true;
+        setTimeout(function () {
+          toast("这台设备存不下啦（空间满或隐私模式）🥺 去「设置」导出配置备份一下");
+        }, 60);
+      }
+      return false;
+    }
+  }
+  if (navigator.storage && navigator.storage.persist) {
+    try { navigator.storage.persist().catch(function () {}); } catch (e) {}
+  }
+  window.addEventListener("pagehide", function () { persist(); });
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") persist();
+  });
   var defaultProfileAvatarHTML = "";
 
   /* ---------- toast ---------- */
@@ -1447,6 +1550,18 @@
     el.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2600);
+  }
+
+  function copyText(text, doneMsg, fallback) {
+    function fb() {
+      if (fallback) { fallback(); return; }
+      toast("复制没成功，长按文本选「拷贝」试试 📋");
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        toast(doneMsg || "复制好啦 📋");
+      }).catch(fb);
+    } else fb();
   }
 
   /* ---------- avatars ---------- */
@@ -1583,12 +1698,12 @@
     if (apiReady()) {
       status.classList.add("ready");
       $("apiStatusText").textContent = "已接上 API";
-      status.title = "模型 " + settings.model + " 就绪啦，点这里去和 Kelly 聊天；刷新前记得在设置里生成配置文本复制下来哦";
+      status.title = "模型 " + settings.model + " 就绪啦，点这里去和 Kelly 聊天";
       status.onclick = function () { openChat("kelly"); };
     } else {
       status.classList.remove("ready");
       $("apiStatusText").textContent = "未接 API · 去设置 ›";
-      status.title = "去「设置」填接口、Key 和模型名就能聊天；有配置文本的话在设置里粘贴恢复";
+      status.title = "去「设置」填接口、Key 和模型名就能聊天";
       status.onclick = function () { show("settings"); };
     }
     renderNowPlaying();
@@ -1600,7 +1715,6 @@
     if (!url) return "";
     url = url.replace(/\/+$/, "");
     url = url.replace(/\/chat\/completions$/i, "");
-    url = url.replace(/\/models$/i, "");
     url = url.replace(/\/+$/, "");
     if (!/\/v\d+[a-z]*$/i.test(url)) url += "/v1";
     return url;
@@ -1869,7 +1983,7 @@
       }
       var hint = document.createElement("span");
       hint.className = "msg-hint";
-      hint.textContent = "长按任意气泡可编辑 · 复制 · 删除";
+      hint.textContent = "长按任意气泡可编辑 · 删除";
       actions.appendChild(hint);
       box.appendChild(actions);
     }
@@ -1879,6 +1993,7 @@
 
   $("clearChatBtn").addEventListener("click", function () {
     chats[currentContactId] = [];
+    persist();
 
     hideUndo();
     renderMessages();
@@ -1971,9 +2086,16 @@
         closeMsgMenu();
         openMsgEdit(index);
       }));
-    wrap.appendChild(menuButton("copy", "复制", "", "", function () {
+    wrap.appendChild(menuButton("copy", "复制", "复制这条消息的文本", "", function () {
       closeMsgMenu();
-      copyMsgText(msg.content);
+      copyText(msg.content, "复制好啦 📋", function () {
+        openMsgEdit(index);
+        setTimeout(function () {
+          var ta = $("msgEditText");
+          ta.focus(); ta.select();
+          toast("已全选，长按选「拷贝」就好 📋");
+        }, 120);
+      });
     }));
     wrap.appendChild(menuButton("trash", "删除", "", "danger", function () {
       closeMsgMenu();
@@ -2003,26 +2125,6 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") closeMsgOverlays();
   });
-
-  function copyMsgText(text) {
-    function done() { toast("复制好啦 📋"); }
-    function fallback() {
-      var ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.focus(); ta.select();
-      var ok = false;
-      try { ok = document.execCommand("copy"); } catch (e) {}
-      ta.remove();
-      if (ok) done();
-      else toast("复制没成功 🥺 点「编辑」进去全选复制试试");
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, fallback);
-    } else fallback();
-  }
 
   function openMsgEdit(index) {
     var hist = chats[currentContactId] || [];
@@ -2063,6 +2165,7 @@
     msg.content = text;
     msg.edited = true;
     if (msg.error) delete msg.error;
+    persist();
 
     closeMsgEdit();
     renderMessages(true);
@@ -2079,6 +2182,7 @@
     var hist = chats[currentContactId] || [];
     if (!hist[index]) return;
     var removed = hist.splice(index, 1)[0];
+    persist();
 
     renderMessages(true);
     showUndo(currentContactId, index, removed);
@@ -2100,6 +2204,7 @@
     var hist = chats[undoState.contactId];
     if (!Array.isArray(hist)) hist = chats[undoState.contactId] = [];
     hist.splice(Math.min(undoState.index, hist.length), 0, undoState.msg);
+    persist();
 
     var here = undoState.contactId === currentContactId;
     hideUndo();
@@ -2150,6 +2255,7 @@
           msg.content = reply || "（对方没有说话，再点一次重说试试）";
           delete msg.error;
           delete msg.edited;
+          persist();
 
           toast("重说好啦，换了一条新回复 ✨");
         }
@@ -2172,6 +2278,7 @@
     var removeCount = 0;
     while (hist[index + 1 + removeCount] && hist[index + 1 + removeCount].role === "assistant") removeCount++;
     var removed = hist.splice(index + 1, removeCount);
+    persist();
 
     var history = historyFor(hist.slice(0, index + 1));
     var atEnd = index + 1 >= hist.length;
@@ -2188,6 +2295,7 @@
             content: reply || "（对方没有说话，再发一次试试）",
             time: Date.now()
           });
+          persist();
 
           toast("重新发送好啦，对方回了新的一条 ✨");
         }
@@ -2197,6 +2305,7 @@
         var at = h.indexOf(msg);
         if (at >= 0 && removed.length) {
           Array.prototype.splice.apply(h, [at + 1, 0].concat(removed));
+          persist();
 
         }
         toast("重发失败，原回复已恢复 🥺 " + String((err && err.message) || "接口连不上").slice(0, 80));
@@ -2236,6 +2345,7 @@
     var c = getContact(currentContactId);
     if (!chats[currentContactId]) chats[currentContactId] = [];
     chats[currentContactId].push({ role: "user", content: text, time: Date.now() });
+    persist();
 
     composerInput.value = "";
     composerInput.style.height = "auto";
@@ -2246,8 +2356,9 @@
     if (!apiReady()) {
       chats[currentContactId].push({
         role: "assistant", error: true, time: Date.now(),
-        content: "Eiao，还没接上 API 呢 🥺 去「设置」填好接口地址、API Key 和模型名，点保存，再回来和我聊天。之前复制过配置文本的话也可以直接粘贴恢复。Key 只在这次打开期间保留，刷新会重置，记得生成配置文本复制下来哦。"
+        content: "Eiao，还没接上 API 呢 🥺 去「设置」填好接口地址、API Key 和模型名，再回来和我聊天。填一次就会一直保存在这台设备里，下次打开不用重新填。"
       });
+      persist();
 
       renderMessages();
       return;
@@ -2290,12 +2401,14 @@
       .then(function (reply) {
         if (typingRow.parentNode) typingRow.remove();
         chats[currentContactId].push({ role: "assistant", content: reply || "（对方没有说话，再发一次试试）", time: Date.now() });
+        persist();
 
         renderMessages();
       })
       .catch(function (err) {
         if (typingRow.parentNode) typingRow.remove();
         chats[currentContactId].push({ role: "assistant", error: true, content: friendlyError(err), time: Date.now() });
+        persist();
 
         renderMessages();
       })
@@ -2308,6 +2421,20 @@
   });
 
   /* ---------- settings ---------- */
+  var PROVIDERS = {
+    openai: "https://api.openai.com/v1",
+    deepseek: "https://api.deepseek.com/v1",
+    moonshot: "https://api.moonshot.cn/v1",
+    siliconflow: "https://api.siliconflow.cn/v1"
+  };
+  function providerForUrl(url) {
+    var norm = normalizeBase(url);
+    var found = "custom";
+    Object.keys(PROVIDERS).forEach(function (k) {
+      if (normalizeBase(PROVIDERS[k]) === norm) found = k;
+    });
+    return found;
+  }
   function fillSettingsForm() {
     $("baseUrlInput").value = settings.baseUrl || "";
     $("apiKeyInput").value = settings.apiKey || "";
@@ -2316,10 +2443,11 @@
     $("tempVal").textContent = Number(settings.temperature).toFixed(1);
     $("usernameInput").value = settings.username || "Eiao";
     $("streamToggle").checked = !!settings.stream;
+    $("providerSelect").value = providerForUrl(settings.baseUrl);
   }
-  function readSettingsForm() {
+  function readSettingsForm(normalize) {
     return {
-      baseUrl: normalizeBase($("baseUrlInput").value),
+      baseUrl: normalize ? normalizeBase($("baseUrlInput").value) : $("baseUrlInput").value.trim(),
       apiKey: $("apiKeyInput").value.trim(),
       model: $("modelInput").value.trim(),
       temperature: Number($("tempRange").value),
@@ -2332,30 +2460,79 @@
     el.className = "status-line show " + kind;
     el.textContent = text;
   }
-
-  $("tempRange").addEventListener("input", function () {
-    $("tempVal").textContent = Number(this.value).toFixed(1);
+  /* 边填边自动保存，不用点保存按钮 */
+  function autoSaveSettings() {
+    settings = readSettingsForm(false);
+    persist();
+    renderHome();
+  }
+  ["baseUrlInput", "apiKeyInput", "modelInput", "usernameInput"].forEach(function (id) {
+    $(id).addEventListener("input", function () {
+      if (id === "baseUrlInput") $("providerSelect").value = providerForUrl(this.value);
+      autoSaveSettings();
+    });
+  });
+  $("streamToggle").addEventListener("change", autoSaveSettings);
+  $("providerSelect").addEventListener("change", function () {
+    var url = PROVIDERS[this.value];
+    if (url) {
+      $("baseUrlInput").value = url;
+      autoSaveSettings();
+      settingsStatus("info", "接口地址填好啦，再粘上你的 Key，拉取或填写模型名就好。");
+    } else {
+      $("baseUrlInput").focus();
+    }
   });
   $("toggleKeyBtn").addEventListener("click", function () {
     var input = $("apiKeyInput");
-    var showKey = input.type === "password";
-    input.type = showKey ? "text" : "password";
-    this.textContent = showKey ? "隐藏" : "显示";
+    var show = input.type === "password";
+    input.type = show ? "text" : "password";
+    this.textContent = show ? "隐藏" : "显示";
+  });
+  $("tempRange").addEventListener("input", function () {
+    $("tempVal").textContent = Number(this.value).toFixed(1);
+    autoSaveSettings();
   });
   $("baseUrlInput").addEventListener("blur", function () {
-    if (this.value.trim()) this.value = normalizeBase(this.value);
+    if (this.value.trim()) {
+      this.value = normalizeBase(this.value);
+      $("providerSelect").value = providerForUrl(this.value);
+      autoSaveSettings();
+    }
   });
 
-  function fetchModels(fromForm) {
-    var base = normalizeBase($("baseUrlInput").value);
-    var key = $("apiKeyInput").value.trim();
-    if (!base) { settingsStatus("bad", "先填 Base URL（接口地址）哦。"); return Promise.reject(new Error("no base")); }
-    if (!key) { settingsStatus("bad", "先填 API Key 哦，拉模型列表和聊天都需要它。"); return Promise.reject(new Error("no key")); }
-    $("baseUrlInput").value = base;
-    settingsStatus("info", "正在请求 " + base + "/models …");
-    return fetch(base + "/models", {
+  $("saveSettingsBtn").addEventListener("click", function () {
+    settings = readSettingsForm(true);
+    if (settings.baseUrl) $("baseUrlInput").value = settings.baseUrl;
+    $("providerSelect").value = providerForUrl(settings.baseUrl);
+    persist();
+    if (apiReady()) {
+      settingsStatus("ok", "保存好啦 ✅ 已经存在这台设备里，刷新和重开都在。去「聊天」找 Kelly 说句话试试吧。");
+      toast("设置保存好啦，去聊天吧 🩵");
+    } else {
+      settingsStatus("info", "已保存。不过还差 " +
+        [!settings.baseUrl && "Base URL", !settings.apiKey && "API Key", !settings.model && "模型名"].filter(Boolean).join("、") +
+        "，填齐了才能聊天。");
+      toast("已保存，还差一点点哦");
+    }
+    renderHome();
+  });
+
+  $("fetchModelsBtn").addEventListener("click", function () {
+    settings = readSettingsForm(true);
+    if (settings.baseUrl) $("baseUrlInput").value = settings.baseUrl;
+    persist();
+    if (!settings.baseUrl || !settings.apiKey) {
+      settingsStatus("bad", "先填好接口地址和 API Key，才能拉取模型列表哦。");
+      return;
+    }
+    var btn = this;
+    btn.disabled = true;
+    btn.textContent = "拉取中…";
+    settingsStatus("info", "正在向接口要模型列表…");
+    fetch(normalizeBase(settings.baseUrl) + "/models", {
       method: "GET",
-      headers: { "Authorization": "Bearer " + key }
+      headers: { "Authorization": "Bearer " + settings.apiKey }
     }).then(function (res) {
       if (!res.ok) {
         return res.text().then(function (text) {
@@ -2369,181 +2546,151 @@
       }
       return res.json();
     }).then(function (json) {
-      var list = (json.data || json.models || []).map(function (m) {
-        return typeof m === "string" ? m : (m.id || m.name || "");
-      }).filter(Boolean);
-      return list;
-    });
-  }
-
-  $("fetchModelsBtn").addEventListener("click", function () {
-    var btn = this;
-    btn.disabled = true;
-    btn.textContent = "拉取中…";
-    fetchModels(true).then(function (list) {
+      var list = (json && Array.isArray(json.data)) ? json.data : [];
+      var ids = list.map(function (m) { return m && (m.id || m.name); })
+        .filter(function (x) { return typeof x === "string" && x; })
+        .sort();
+      if (!ids.length) throw new Error("接口没有返回模型，手动填模型名也可以");
       var wrap = $("modelList");
       wrap.innerHTML = "";
-      if (!list.length) {
-        settingsStatus("bad", "接口通了，但没返回模型列表。手动填模型名也可以。");
-        return;
-      }
-      list.slice(0, 120).forEach(function (name) {
+      ids.forEach(function (id) {
         var chip = document.createElement("button");
         chip.type = "button";
-        chip.className = "model-chip" + (name === $("modelInput").value.trim() ? " picked" : "");
-        chip.textContent = name;
+        chip.className = "model-chip" + (id === settings.model ? " picked" : "");
+        chip.textContent = id;
         chip.addEventListener("click", function () {
-          $("modelInput").value = name;
-          wrap.querySelectorAll(".model-chip").forEach(function (x) { x.classList.remove("picked"); });
-          chip.classList.add("picked");
-          toast("模型已填好：" + name);
+          $("modelInput").value = id;
+          autoSaveSettings();
+          wrap.querySelectorAll(".model-chip").forEach(function (c) {
+            c.classList.toggle("picked", c.textContent === id);
+          });
+          settingsStatus("ok", "模型选好啦：" + id + "（已自动保存）");
+          toast("模型填好啦 ✨");
         });
         wrap.appendChild(chip);
       });
-      settingsStatus("ok", "拉到 " + list.length + " 个模型，点一个填进去，记得最后点「保存设置」。");
+      wrap.classList.add("show");
+      settingsStatus("ok", "拉到 " + ids.length + " 个模型，点一个就填进来 👇");
     }).catch(function (err) {
-      if (err.message !== "no base" && err.message !== "no key") {
-        settingsStatus("bad", "拉取失败：" + err.message + "。可能是地址或 Key 不对，或接口不允许浏览器直连（CORS），可换支持跨域的中转接口。");
-      }
+      settingsStatus("bad", "模型没拉下来 🥺 " + String((err && err.message) || err) +
+        "。检查地址和 Key，或直接手动填模型名。");
     }).then(function () {
       btn.disabled = false;
-      btn.textContent = "拉取模型列表";
+      btn.textContent = "拉取模型";
     });
   });
 
-  $("testBtn").addEventListener("click", function () {
+  $("testConnBtn").addEventListener("click", function () {
+    settings = readSettingsForm(true);
+    if (settings.baseUrl) $("baseUrlInput").value = settings.baseUrl;
+    persist();
+    if (!apiReady()) {
+      settingsStatus("bad", "还差 " +
+        [!settings.baseUrl && "Base URL", !settings.apiKey && "API Key", !settings.model && "模型名"].filter(Boolean).join("、") +
+        "，填齐了再测试。");
+      return;
+    }
     var btn = this;
     btn.disabled = true;
     btn.textContent = "测试中…";
-    fetchModels(true).then(function (list) {
-      settingsStatus("ok", "连接成功 ✅ 接口通了，能看到 " + list.length + " 个模型。点「保存设置」后就能去聊天啦。");
-    }).catch(function (err) {
-      if (err.message !== "no base" && err.message !== "no key") {
-        settingsStatus("bad", "连接失败：" + err.message + "。检查 Base URL 和 Key 是否正确；如果都对，可能是接口不允许浏览器直连（CORS），换支持跨域的接口试试。");
-      }
-    }).then(function () {
-      btn.disabled = false;
-      btn.textContent = "测试连接";
+    settingsStatus("info", "正在和接口打招呼…");
+    callChatAPI("你是一个连接测试助手。", [{ role: "user", content: "请只回复四个字：连接成功" }], null)
+      .then(function (reply) {
+        settingsStatus("ok", "连接成功 ✅ 接口回复：" + String(reply || "").trim().slice(0, 60) +
+          "。设置已保存在这台设备里，去聊天吧！");
+        toast("连接成功啦 🎉");
+      })
+      .catch(function (err) {
+        settingsStatus("bad", "没连上 🥺 " + String((err && err.message) || err) +
+          "。常见原因：地址、Key 或模型名不对，或接口不允许浏览器直连（CORS）。");
+      })
+      .then(function () {
+        btn.disabled = false;
+        btn.textContent = "测试连接";
+      });
+  });
+
+  /* ---------- config backup: export / import ---------- */
+  function buildConfigText() {
+    settings = readSettingsForm(true);
+    persist();
+    return JSON.stringify({
+      app: "kelly-eiao-xiaoshouji", version: 1,
+      exportedAt: new Date().toISOString(),
+      settings: settings, contacts: contacts, chats: chats,
+      moments: moments, diary: diary, userAvatar: userAvatar
+    }, null, 2);
+  }
+  $("exportConfigBtn").addEventListener("click", function () {
+    $("configText").value = buildConfigText();
+    settingsStatus("ok", "配置文本生成好啦，点「复制配置」存到备忘录。里面有你的 Key，不要发给别人哦。");
+  });
+  $("copyConfigBtn").addEventListener("click", function () {
+    if (!$("configText").value.trim()) $("configText").value = buildConfigText();
+    var text = $("configText").value;
+    copyText(text, "配置复制好啦，去备忘录粘贴存好 📋", function () {
+      var ta = $("configText");
+      ta.focus(); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      toast(ok ? "配置复制好啦，去备忘录粘贴存好 📋" : "已全选，长按选「拷贝」就好 📋");
     });
   });
-
-  $("saveSettingsBtn").addEventListener("click", function () {
-    settings = readSettingsForm();
-    if (settings.baseUrl) $("baseUrlInput").value = settings.baseUrl;
-
-    if (apiReady()) {
-      settingsStatus("ok", "保存好啦 ✅ 现在去「聊天」找 Kelly 说句话试试吧。（只在本次打开有效，刷新前记得在下面生成配置文本复制下来）");
-      toast("设置保存好啦，去聊天吧 🩵");
-    } else {
-      settingsStatus("info", "已保存。不过还差 " +
-        [!settings.baseUrl && "Base URL", !settings.apiKey && "API Key", !settings.model && "模型名"].filter(Boolean).join("、") +
-        "，填齐了才能聊天。");
-      toast("已保存，还差一点点哦");
-    }
-    renderHome();
-  });
-  fillSettingsForm();
-
-  /* ---------- config text: copy out / paste back ---------- */
-  function textStatus(kind, text) {
-    var el = $("textStatus");
-    el.className = "status-line show " + kind;
-    el.textContent = text;
-  }
-  $("makeTextBtn").addEventListener("click", function () {
-    settings = readSettingsForm();
-    if (settings.baseUrl) $("baseUrlInput").value = settings.baseUrl;
-
-    var pack = {
-      app: "kelly-eiao-phone",
-      version: 1,
-      madeAt: new Date().toISOString(),
-      settings: settings,
-      contacts: contacts,
-      chats: chats,
-      moments: moments,
-      diary: diary,
-      userAvatar: userAvatar
-    };
-    var text = JSON.stringify(pack, null, 2);
-    $("textOut").value = text;
-    $("textOut").focus();
-    $("textOut").select();
-    var hasAvatar = !!userAvatar || contacts.some(function (c) { return !!c.avatar; });
-    textStatus("ok", "生成好啦 ✅ 全选复制这段文本，自己收好。里面包含你的 API Key" +
-      (hasAvatar ? "和头像图片，文本会比较长" : "") + "，只留在自己手里，不要发给任何人。");
-    renderHome();
-  });
-  $("copyTextBtn").addEventListener("click", function () {
-    var text = $("textOut").value;
-    if (!text) { textStatus("bad", "先点「生成配置文本」，这里才有文本可以复制哦。"); return; }
-    $("textOut").focus();
-    $("textOut").select();
-    function done() { textStatus("ok", "复制好啦 ✅ 自己收好这段文本。里面有 API Key，不要发给别人。"); }
-    function manual() { textStatus("info", "已经帮你全选了，长按文本选「拷贝」就好。"); }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, manual);
-    } else { manual(); }
-  });
-  $("useTextBtn").addEventListener("click", function () {
-    var raw = $("textIn").value.trim();
-    if (!raw) { textStatus("bad", "先把之前复制的配置文本粘贴到框里哦。"); return; }
+  var importArmed = false, importArmTimer = null;
+  $("importConfigBtn").addEventListener("click", function () {
+    var raw = $("configText").value.trim();
+    if (!raw) { toast("先把以前存的配置文本粘贴到上面的框里 🥺"); return; }
     var data;
     try { data = JSON.parse(raw); } catch (e) {
-      textStatus("bad", "这段文本解析不了 🥺 检查一下是不是复制完整了，要从第一个 { 到最后一个 } 整段粘贴。");
+      settingsStatus("bad", "这段文本读不懂 🥺 确认粘贴的是完整的配置文本（从 { 到 } 都要有）。");
       return;
     }
-    if (!data || typeof data !== "object" || Array.isArray(data)) {
-      textStatus("bad", "这不像是小手机的配置文本，换一段试试。");
+    if (!data || typeof data !== "object" || (!data.settings && !data.contacts)) {
+      settingsStatus("bad", "这不像是小手机的配置文本，再检查一下粘贴的内容。");
       return;
     }
-    var newSettings = settings, newContacts = contacts, newChats = chats, newMoments = moments, newDiary = diary;
-    if (data.settings && typeof data.settings === "object") {
-      newSettings = {
-        baseUrl: normalizeBase(data.settings.baseUrl || ""),
-        apiKey: String(data.settings.apiKey || ""),
-        model: String(data.settings.model || ""),
-        temperature: Math.min(1.5, Math.max(0, Number(data.settings.temperature == null ? 0.8 : data.settings.temperature) || 0)),
-        username: String(data.settings.username || "Eiao") || "Eiao",
-        stream: data.settings.stream !== false
-      };
+    if (!importArmed) {
+      importArmed = true;
+      this.textContent = "再点一次确认恢复（会覆盖现在的数据）";
+      settingsStatus("info", "恢复会覆盖小手机现在的数据。再点一次「恢复配置」确认。");
+      var btn = this;
+      clearTimeout(importArmTimer);
+      importArmTimer = setTimeout(function () {
+        importArmed = false;
+        btn.textContent = "恢复配置";
+      }, 6000);
+      return;
     }
-    if (Array.isArray(data.contacts)) {
-      var clean = data.contacts.filter(function (c) {
-        return c && typeof c === "object" && c.id && c.name && c.persona;
-      }).map(function (c) {
-        return {
-          id: String(c.id), name: String(c.name),
-          letter: String(c.letter || String(c.name).charAt(0).toUpperCase()),
-          color: String(c.color || "linear-gradient(150deg,#57b8e6,#0a84ff)"),
-          avatar: (typeof c.avatar === "string" && c.avatar.indexOf("data:image/") === 0 &&
-            c.avatar.length < 600000) ? c.avatar : "",
-          sub: String(c.sub || ""), persona: String(c.persona)
-        };
-      });
-      if (clean.length) newContacts = clean;
+    importArmed = false;
+    clearTimeout(importArmTimer);
+    this.textContent = "恢复配置";
+    settings = cleanSettings(data.settings, settings);
+    contacts = cleanContacts(data.contacts) || contacts;
+    chats = cleanChats(data.chats) || {};
+    moments = cleanMoments(data.moments) || [];
+    diary = cleanDiary(data.diary) || [];
+    userAvatar = cleanAvatar(data.userAvatar);
+    if (!contacts.filter(function (c) { return c.id === currentContactId; }).length) {
+      currentContactId = contacts[0].id;
     }
-    if (data.chats && typeof data.chats === "object" && !Array.isArray(data.chats)) newChats = data.chats;
-    if (Array.isArray(data.moments)) newMoments = data.moments;
-    if (Array.isArray(data.diary)) newDiary = data.diary;
-    if (typeof data.userAvatar === "string" &&
-        (data.userAvatar === "" ||
-         (data.userAvatar.indexOf("data:image/") === 0 && data.userAvatar.length < 600000))) {
-      userAvatar = data.userAvatar;
-
-    }
-    settings = newSettings; contacts = newContacts; chats = newChats; moments = newMoments; diary = newDiary;
-
-    if (!getContact(currentContactId)) currentContactId = contacts[0].id;
+    persist();
     fillSettingsForm();
-    fillEditor(getContact(editingId) || contacts[0]);
-    renderContacts(); renderMoments(); renderDiary(); renderChatList(); renderHome();
-    renderUserAvatar();
-    var curC = getContact(currentContactId);
-    if (curC) setAvatarEl($("chatAvatar"), curC.avatar, contactLetter(curC), curC.color);
-    textStatus("ok", "恢复成功 🎉 设置、联系人、聊天记录、朋友圈和日记都回来啦，去聊天找 Kelly 吧！");
-    toast("配置恢复成功 🩵");
+    fillEditor(getContact(currentContactId));
+    syncAvatarViews();
+    renderDiary();
+    var c = getContact(currentContactId);
+    if (c) {
+      $("chatName").textContent = c.name;
+      $("chatSub").textContent = chatStatus(c);
+      setAvatarEl($("chatAvatar"), c.avatar, contactLetter(c), c.color);
+    }
+    renderMessages(true);
+    renderHome();
+    settingsStatus("ok", "恢复成功 🎉 API、联系人、聊天记录、朋友圈、日记和头像都回来啦。");
+    toast("配置恢复好啦 🩵");
   });
+  fillSettingsForm();
+  if (savedData) $("savedLine").classList.add("show");
 
   /* ---------- contacts ---------- */
   var COLOR_CHOICES = [
@@ -2650,6 +2797,7 @@
       toast("新角色 " + name + " 加入小手机啦 🎉");
     }
 
+    persist();
     fillEditor(getContact(editingId));
     syncAvatarViews();
   });
@@ -2659,6 +2807,7 @@
     if (contacts.length <= 1) { toast("至少留一个角色陪 Eiao 呀 🥺"); return; }
     contacts = contacts.filter(function (x) { return x.id !== editingId; });
     delete chats[editingId];
+    persist();
 
     toast("已删除 " + (c ? c.name : "角色"));
     fillEditor(contacts[0]);
@@ -2703,11 +2852,13 @@
       card.querySelector(".like-btn").addEventListener("click", function () {
         m.liked = !m.liked;
         m.likes = Math.max(0, (m.likes || 0) + (m.liked ? 1 : -1));
+        persist();
 
         renderMoments();
       });
       card.querySelector(".del-btn").addEventListener("click", function () {
         moments = moments.filter(function (x) { return x.id !== m.id; });
+        persist();
 
         renderMoments();
         toast("动态删掉啦");
@@ -2723,6 +2874,7 @@
       color: "linear-gradient(150deg,#d1d1d6,#8e8e93)",
       text: text, time: Date.now(), likes: 0, liked: false
     });
+    persist();
 
     $("momentInput").value = "";
     renderMoments();
@@ -2749,6 +2901,7 @@
         id: uid(), author: kelly.name, letter: contactLetter(kelly), color: kelly.color,
         text: text.trim().slice(0, 200), time: Date.now(), likes: 0, liked: false
       });
+      persist();
 
       renderMoments();
       toast("Kelly 发动态啦 🩵");
@@ -2891,20 +3044,34 @@
   $("flashCard").addEventListener("click", function () { this.classList.toggle("flipped"); });
   $("prevCardBtn").addEventListener("click", function () { studyIndex -= 1; renderCard(); });
   $("nextCardBtn").addEventListener("click", function () { studyIndex += 1; renderCard(); });
-  function speak(rate) {
-    var w = studyList()[studyIndex];
+  function speakText(text, lang) {
     if (!("speechSynthesis" in window)) {
-      toast("这个浏览器不支持朗读，换个浏览器试试 🥺");
+      toast("这个浏览器不支持朗读，换 Safari 试试 🥺");
       return;
     }
-    window.speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(w.word);
-    u.lang = w.lang === "ko" ? "ko-KR" : "es-ES";
-    u.rate = rate;
-    window.speechSynthesis.speak(u);
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = lang;
+      u.rate = 0.9;
+      var voices = window.speechSynthesis.getVoices() || [];
+      var match = voices.filter(function (v) {
+        return v.lang && v.lang.toLowerCase().indexOf(lang.slice(0, 2)) === 0;
+      })[0];
+      if (match) u.voice = match;
+      window.speechSynthesis.speak(u);
+    } catch (e) {
+      toast("朗读没成功，再点一次试试 🥺");
+    }
   }
-  $("speakBtn").addEventListener("click", function () { speak(0.92); });
-  $("speakSlowBtn").addEventListener("click", function () { speak(0.55); });
+  $("speakWordBtn").addEventListener("click", function () {
+    var w = studyList()[studyIndex];
+    if (w) speakText(w.word, w.lang === "ko" ? "ko-KR" : "es-ES");
+  });
+  $("speakMeaningBtn").addEventListener("click", function () {
+    var w = studyList()[studyIndex];
+    if (w) speakText(w.meaning, "zh-CN");
+  });
   renderCard();
 
   /* ---------- diary ---------- */
@@ -2922,6 +3089,7 @@
         '<div class="moment-foot"><button type="button" class="del-btn">删除这篇</button></div>';
       card.querySelector(".del-btn").addEventListener("click", function () {
         diary = diary.filter(function (x) { return x.id !== d.id; });
+        persist();
 
         renderDiary();
         toast("日记删掉啦");
@@ -2933,13 +3101,14 @@
     var text = $("diaryInput").value.trim();
     if (!text) { toast("先写点什么再保存呀 🐰"); return; }
     diary.unshift({ id: uid(), text: text, time: Date.now() });
+    persist();
 
     $("diaryInput").value = "";
     renderDiary();
-    toast("日记写好啦 📔 只在本次打开，记得生成配置文本复制下来");
+    toast("日记写好啦 📔 已保存");
   });
 
-  /* ---------- avatar picker: 选图 -> 裁正方形压缩 -> 只存内存 ---------- */
+  /* ---------- avatar picker: 选图 -> 裁正方形压缩 -> 保存 ---------- */
   var avatarTarget = "user"; // "user" | "contact"
   function pickAvatar(target) {
     avatarTarget = target;
@@ -2947,49 +3116,52 @@
     input.value = "";
     input.click();
   }
-  function applyAvatar(dataUrl) {
+  function applyAvatar(imgUrl) {
     if (avatarTarget === "user") {
-      userAvatar = dataUrl;
-
-      toast(dataUrl ? "头像换好啦 🐰✧" : "已恢复默认头像");
+      userAvatar = imgUrl;
+      toast(imgUrl ? "头像换好啦 🐰✧" : "已恢复默认头像");
     } else if (editingId) {
       var c = getContact(editingId);
       if (c) {
-        c.avatar = dataUrl;
-
-        toast(dataUrl ? c.name + " 的头像换好啦 ✨" : "已恢复默认头像");
+        c.avatar = imgUrl;
+        toast(imgUrl ? c.name + " 的头像换好啦 ✨" : "已恢复默认头像");
       }
     } else {
-      pendingAvatar = dataUrl;
-      toast(dataUrl ? "头像选好啦，保存角色后生效 ✨" : "已恢复默认头像");
+      pendingAvatar = imgUrl;
+      toast(imgUrl ? "头像选好啦，保存角色后生效 ✨" : "已恢复默认头像");
     }
+    persist();
     syncAvatarViews();
   }
   $("avatarFile").addEventListener("change", function () {
     var file = this.files && this.files[0];
     if (!file) return;
-    if (file.size > 15 * 1024 * 1024) { toast("这张图太大了，换一张小一点的吧 🥺"); return; }
+    if (file.size > 25 * 1024 * 1024) { toast("这张图太大了，换一张小一点的吧 🥺"); return; }
     var reader = new FileReader();
+    reader.onerror = function () { toast("这张图读不出来，换一张试试 🥺"); };
     reader.onload = function () {
       var img = new Image();
+      img.onerror = function () { toast("这张图打不开，换一张 JPG 或 PNG 试试 🥺"); };
       img.onload = function () {
-        var size = Math.min(img.naturalWidth, img.naturalHeight);
-        if (!size) { toast("这张图读不了，换一张 JPG 或 PNG 试试 🥺"); return; }
-        var canvas = document.createElement("canvas");
-        canvas.width = 256;
-        canvas.height = 256;
-        var ctx = canvas.getContext("2d");
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, 256, 256);
-        ctx.drawImage(img,
-          (img.naturalWidth - size) / 2, (img.naturalHeight - size) / 2, size, size,
-          0, 0, 256, 256);
-        applyAvatar(canvas.toDataURL("image/jpeg", 0.85));
+        try {
+          var size = 256;
+          var side = Math.min(img.naturalWidth, img.naturalHeight);
+          var sx = (img.naturalWidth - side) / 2;
+          var sy = (img.naturalHeight - side) / 2;
+          var canvas = document.createElement("canvas");
+          canvas.width = size;
+          canvas.height = size;
+          var ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, size, size);
+          ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+          applyAvatar(canvas.toDataURL("image/jpeg", 0.85));
+        } catch (e) {
+          toast("头像处理失败，换一张图试试 🥺");
+        }
       };
-      img.onerror = function () { toast("这张图读不了，换一张 JPG 或 PNG 试试 🥺"); };
       img.src = reader.result;
     };
-    reader.onerror = function () { toast("读图失败了，再试一次吧 🥺"); };
     reader.readAsDataURL(file);
   });
   $("profileAvatarBtn").addEventListener("click", function () { pickAvatar("user"); });
@@ -3011,7 +3183,7 @@
     show("contacts");
   });
   renderUserAvatar();
-
+  persist();
   renderHome();
 })();
 </script>
